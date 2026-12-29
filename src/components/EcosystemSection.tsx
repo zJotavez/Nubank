@@ -3,7 +3,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type Lenis from 'lenis';
 import type { HeroSceneState } from '../types/hero';
-import { prefersReducedMotion } from '../utils/webgl';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -850,7 +849,6 @@ export function EcosystemSection({
     const appStage = appStageRef.current;
     if (!wrapper || !marqueeBand || !appPinTrack || !appStage) return;
 
-    const reducedMotion = prefersReducedMotion();
     const state = sceneStateRef.current;
 
     const ctx = gsap.context(() => {
@@ -889,11 +887,6 @@ export function EcosystemSection({
           }
         },
       });
-
-      if (reducedMotion) {
-        state.cardOpacity = 0;
-        return;
-      }
 
       // 1. 3-ROW KINETIC MARQUEE SCRUB
       gsap

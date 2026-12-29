@@ -344,9 +344,9 @@ export function CardScene3D({
       cardRig.root.rotation.set(smoothRotX, smoothRotY, smoothRotZ);
 
       // =======================================================================
-      // UPDATE 9-LAYER BRADESCO-STYLE MOTION-ECHO TRAIL (HISTORY RING BUFFER)
+      // UPDATE 5-LAYER MOTION-ECHO TRAIL (HISTORY RING BUFFER)
       // =======================================================================
-      const exp = reducedMotion ? 0 : s.explode;
+      const exp = s.explode;
       const sample: CardTransformSample = {
         x: cardPosX,
         y: cardPosY,
@@ -375,11 +375,10 @@ export function CardScene3D({
       const dynamicBoost = Math.min(1.28, 0.92 + motionMag * 0.25);
 
       // Fade echo cleanly when card opens into exploded parts OR when echoStrength is lowered
-      const echoVisibility = reducedMotion
-        ? 0
-        : THREE.MathUtils.clamp(1 - exp * 1.6, 0, 1) *
-          introEase *
-          THREE.MathUtils.clamp(s.echoStrength, 0, 1);
+      const echoVisibility =
+        THREE.MathUtils.clamp(1 - exp * 1.6, 0, 1) *
+        introEase *
+        THREE.MathUtils.clamp(s.echoStrength, 0, 1);
 
       for (let i = 0; i < ECHO_COUNT; i++) {
         const slice = echoSlices[i];
@@ -449,11 +448,11 @@ export function CardScene3D({
       // 4. ROW 2: DETACHED HARDWARE COMPONENTS SPREAD EVENLY ACROSS FULL WIDTH BELOW THE 3 SLABS!
       // Because these 4 meshes are children of frontPlateGroup (at frontPlateX, frontPlateY),
       // we convert each target root-space slot (targetRootX, targetRootY) into frontPlateGroup local space.
-      const pChip = reducedMotion ? 0 : s.popChip;
-      const pNfc = reducedMotion ? 0 : s.popContactless;
-      const pNu = reducedMotion ? 0 : s.popNuLogo;
-      const pMc = reducedMotion ? 0 : s.popMastercard;
-      const pStripe = reducedMotion ? 0 : s.popBackStripe;
+      const pChip = s.popChip;
+      const pNfc = s.popContactless;
+      const pNu = s.popNuLogo;
+      const pMc = s.popMastercard;
+      const pStripe = s.popBackStripe;
 
       const row2RootY = isMobile ? -1.4 : -2.18;
 

@@ -50,7 +50,7 @@ export function CardFallback2D({ stateRef }: CardFallback2DProps) {
         cardRef.current.style.transform = `translate3d(0, ${introY.toFixed(1)}px, 0) rotateX(${rotXDeg.toFixed(2)}deg) rotateY(${rotYDeg.toFixed(2)}deg) rotateZ(${rotZDeg.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
       }
 
-      const exp = reducedMotion ? 0 : s.explode;
+      const exp = s.explode;
       if (frontLayerRef.current) {
         frontLayerRef.current.style.transform = `translate3d(0, 0, ${(exp * 68).toFixed(1)}px)`;
       }
@@ -61,18 +61,17 @@ export function CardFallback2D({ stateRef }: CardFallback2DProps) {
         backLayerRef.current.style.transform = `translate3d(0, 0, ${(-exp * 68).toFixed(1)}px) rotateY(180deg)`;
       }
 
-      const zScale = reducedMotion ? 0 : 1;
       if (chipRef.current) {
-        chipRef.current.style.transform = `translate3d(0, 0, ${(s.popChip * 44 * zScale + 3).toFixed(1)}px)`;
+        chipRef.current.style.transform = `translate3d(0, 0, ${(s.popChip * 44 + 3).toFixed(1)}px)`;
       }
       if (nfcIconRef.current) {
-        nfcIconRef.current.style.transform = `translate3d(0, 0, ${(s.popContactless * 52 * zScale + 3).toFixed(1)}px)`;
+        nfcIconRef.current.style.transform = `translate3d(0, 0, ${(s.popContactless * 52 + 3).toFixed(1)}px)`;
       }
       if (nuRef.current) {
-        nuRef.current.style.transform = `translate3d(0, 0, ${(s.popNuLogo * 56 * zScale + 3).toFixed(1)}px)`;
+        nuRef.current.style.transform = `translate3d(0, 0, ${(s.popNuLogo * 56 + 3).toFixed(1)}px)`;
       }
       if (mcRef.current) {
-        mcRef.current.style.transform = `translate3d(0, 0, ${(s.popMastercard * 60 * zScale + 3).toFixed(1)}px)`;
+        mcRef.current.style.transform = `translate3d(0, 0, ${(s.popMastercard * 60 + 3).toFixed(1)}px)`;
       }
 
       if (sheenRef.current) {

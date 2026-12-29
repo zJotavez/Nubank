@@ -18,5 +18,7 @@ export function isWebGLAvailable(): boolean {
 
 export function prefersReducedMotion(): boolean {
   if (typeof window === 'undefined' || !window.matchMedia) return false;
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('reducedMotion') === '1') return true;
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }

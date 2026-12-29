@@ -567,8 +567,6 @@ export function OpeningStepsAndFooter({
     const stage = stageRef.current;
     if (!wrapper || !track || !stage) return;
 
-    const reducedMotion = prefersReducedMotion();
-
     const ctx = gsap.context(() => {
       ScrollTrigger.create({
         trigger: track,
@@ -576,13 +574,6 @@ export function OpeningStepsAndFooter({
         onEnter: () => onHeaderThemeChange('light'),
         onLeaveBack: () => onHeaderThemeChange('dark'),
       });
-
-      if (reducedMotion) {
-        setScreenAwake(true);
-        setActiveStep(0);
-        setStepLocalP(0.6);
-        return;
-      }
 
       // Initial states for Steps + Phone + Portal + Seamless Climax
       gsap.set(phoneRigRef.current, { x: 0, y: -120, scale: 0.92, autoAlpha: 1 });

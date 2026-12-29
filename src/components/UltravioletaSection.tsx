@@ -468,8 +468,6 @@ export function UltravioletaSection({ onHeaderThemeChange }: UltravioletaSection
     const section = sectionRef.current;
     if (!section) return;
 
-    const reducedMotion = prefersReducedMotion();
-
     const ctx = gsap.context(() => {
       // Flip global floating header seamlessly back to DARK mode on Ultravioleta arrival
       ScrollTrigger.create({
@@ -478,12 +476,6 @@ export function UltravioletaSection({ onHeaderThemeChange }: UltravioletaSection
         onEnter: () => onHeaderThemeChange('dark'),
         onLeaveBack: () => onHeaderThemeChange('light'),
       });
-
-      if (reducedMotion) {
-        setRevealedCount(4);
-        setActiveId('plane');
-        return;
-      }
 
       const ids: AtomIconKind[] = ['plane', 'star', 'iof', 'global'];
       let lastCount = -1;

@@ -68,75 +68,70 @@ export function HeroSection({
     const state = sceneStateRef.current;
 
     const ctx = gsap.context(() => {
-      if (reducedMotion) {
-        if (preloaderRef.current) preloaderRef.current.style.display = 'none';
-        Object.assign(state, {
-          intro: 1,
-          explode: 0,
-          rotationY: -0.2,
-          rotationX: 0.06,
-          rotationZ: -0.1,
-          cardOpacity: 1,
-        });
-        return;
-      }
-
       gsap.set([beat01Ref.current, beat02Ref.current, beat03Ref.current], {
         autoAlpha: 0,
       });
       gsap.set('.beat-clip-line', { yPercent: 112 });
       gsap.set('.beat-pill', { autoAlpha: 0, y: 12 });
 
-      // 1. PURPLE CURTAIN PRELOADER -> HERO ENTRANCE
-      const introTl = gsap.timeline();
+      if (reducedMotion) {
+        if (preloaderRef.current) preloaderRef.current.style.display = 'none';
+        Object.assign(state, {
+          intro: 1,
+          cardOpacity: 1,
+        });
+      } else {
+        // 1. PURPLE CURTAIN PRELOADER -> HERO ENTRANCE
+        const introTl = gsap.timeline();
 
-      introTl
-        .fromTo(
-          preloaderLogoRef.current,
-          { scale: 0.92, opacity: 0.85 },
-          { scale: 1, opacity: 1, duration: 0.45, ease: 'power2.out' },
-        )
-        .to(
-          preloaderRef.current,
-          {
-            yPercent: -100,
-            duration: 0.88,
-            ease: 'power4.inOut',
-            onComplete: () => {
-              if (preloaderRef.current) preloaderRef.current.style.display = 'none';
+        introTl
+          .fromTo(
+            preloaderLogoRef.current,
+            { scale: 0.92, opacity: 0.85 },
+            { scale: 1, opacity: 1, duration: 0.45, ease: 'power2.out' },
+          )
+          .to(
+            preloaderRef.current,
+            {
+              yPercent: -100,
+              duration: 0.88,
+              ease: 'power4.inOut',
+              onComplete: () => {
+                if (preloaderRef.current) preloaderRef.current.style.display = 'none';
+              },
             },
-          },
-          0.52,
-        )
-        .to(
-          state,
-          {
-            intro: 1,
-            duration: 1.25,
-            ease: 'power3.out',
-          },
-          0.66,
-        )
-        .from(
-          headerRef.current,
-          {
-            y: -26,
-            autoAlpha: 0,
-            duration: 0.7,
-            ease: 'power3.out',
-          },
-          0.78,
-        )
-        .from(
-          '.hero-clip-line',
-          { yPercent: 112, duration: 0.85, stagger: 0.1, ease: 'power4.out' },
-          0.84,
-        )
-        .from(
-          '.hero-fade',
-          { y: 18, autoAlpha: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out' },
-          1.02,
-        );
+            0.52,
+          )
+          .to(
+            state,
+            {
+              intro: 1,
+              duration: 1.25,
+              ease: 'power3.out',
+            },
+            0.66,
+          )
+          .from(
+            headerRef.current,
+            {
+              y: -26,
+              autoAlpha: 0,
+              duration: 0.7,
+              ease: 'power3.out',
+            },
+            0.78,
+          )
+          .from(
+            '.hero-clip-line',
+            { yPercent: 112, duration: 0.85, stagger: 0.1, ease: 'power4.out' },
+            0.84,
+          )
+          .from(
+            '.hero-fade',
+            { y: 18, autoAlpha: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out' },
+            1.02,
+          );
+      }
 
       // 2. MASTER PINNED SCROLL TIMELINE (0 -> 100 units)
       const tl = gsap.timeline({
@@ -484,7 +479,7 @@ export function HeroSection({
               {/* BEAT 01 */}
               <div
                 ref={beat01Ref}
-                className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2"
+                className="pointer-events-none invisible absolute inset-x-0 top-1/2 -translate-y-1/2 opacity-0"
               >
                 <span className="beat-pill mb-5 inline-flex items-center justify-center rounded-full bg-[#8b18e6] px-3.5 py-1 text-[12px] font-bold tracking-[0.04em] text-white shadow-[0_0_22px_rgba(139,24,230,0.68)]">
                   01
@@ -502,7 +497,7 @@ export function HeroSection({
               {/* BEAT 03 */}
               <div
                 ref={beat03Ref}
-                className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2"
+                className="pointer-events-none invisible absolute inset-x-0 top-1/2 -translate-y-1/2 opacity-0"
               >
                 <span className="beat-pill mb-5 inline-flex items-center justify-center rounded-full bg-[#8b18e6] px-3.5 py-1 text-[12px] font-bold tracking-[0.04em] text-white shadow-[0_0_22px_rgba(139,24,230,0.68)]">
                   03
@@ -524,7 +519,7 @@ export function HeroSection({
           {/* BEAT 02 — Full-Width Centered Compact Header Safely Inside Top Margin */}
           <div
             ref={beat02Ref}
-            className="pointer-events-none absolute inset-x-0 top-6 z-20 flex flex-col items-center px-6 text-center sm:top-8"
+            className="pointer-events-none invisible absolute inset-x-0 top-6 z-20 flex flex-col items-center px-6 text-center opacity-0 sm:top-8"
           >
             <span className="beat-pill mb-1.5 text-[12.5px] font-bold uppercase tracking-[0.14em] text-[#e2b6ff] drop-shadow-[0_2px_16px_rgba(168,56,255,0.85)]">
               02 Segurança e tecnologia
