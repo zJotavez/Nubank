@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Figtree", "Inter", system-ui, sans-serif;
+  --font-sans: "Figtree", "Inter", system-ui, sans-serif;
+
+  /* Adapted Nubank Obsidian & Iridescent Orchid Glass Palette */
+  --color-nu-void: #05020f;
+  --color-nu-obsidian: #060210;
+  --color-nu-ultra: #04020f;
+  --color-nu-plum: #251b33;
+  --color-nu-brand: #8b18e6;
+  --color-nu-brand-deep: #7310c4;
+  --color-nu-brand-bright: #a838ff;
+  --color-nu-orchid: #e2b6ff;
+  --color-nu-lavender: #d8a6fa;
+  --color-nu-lavender-soft: #e6c6fd;
+  --color-nu-pearl: #faf4fe;
+  --color-nu-ink: #150724;
+}
+
+@layer base {
+  html {
+    background-color: #05020f;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #05020f;
+    overflow-x: clip;
+  }
+
+  /* Sleek dark-violet custom scrollbar for premium full-site finish */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #060210;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #8b18e6 0%, #580c9e 100%);
+    border-radius: 9999px;
+    border: 2px solid #060210;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #a838ff 0%, #7b0fd6 100%);
+  }
+}
+
+/* Luminous orchid-white arc drop shadow harmonized with bg-hero & bg-ultravioleta */
+.hero-arc-glow {
+  filter: drop-shadow(0 0 14px rgba(196, 94, 255, 0.92))
+    drop-shadow(0 0 38px rgba(139, 24, 230, 0.68));
+}
+
+/* Contrasting royal-amethyst architectural background lines (clearly visible against obsidian) */
+.bg-purple-arch-lines {
+  background-image:
+    linear-gradient(to right, rgba(139, 92, 246, 0.3) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 58, 237, 0.24) 1px, transparent 1px);
+  background-size: 88px 88px;
+  mask-image: radial-gradient(ellipse 92% 88% at 62% 52%, #000 32%, transparent 94%);
+  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 62% 52%, #000 32%, transparent 94%);
+}
+
+/* Bold contrasting royal-purple glow on the giant background NU outline watermark */
+.nu-watermark-purple {
+  filter: drop-shadow(0 0 14px rgba(124, 58, 237, 0.72))
+    drop-shadow(0 0 34px rgba(109, 40, 217, 0.45));
+}
+
+/* Masked clip container for editorial word/line reveals */
+.clip-mask {
+  overflow: hidden;
+  display: block;
+}
+
+/* Tintable Nu logo using the provided PNG as an alpha mask */
+.nu-logo-mask {
+  -webkit-mask-image: url("/assets/card/nu-logo.png");
+  mask-image: url("/assets/card/nu-logo.png");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+/* Giant outlined marquee typography adapted to iridescent orchid-violet */
+.marquee-outline {
+  color: transparent;
+  -webkit-text-stroke: 2.2px #7b0fd6;
+}
+
+@media (min-width: 768px) {
+  .marquee-outline {
+    -webkit-text-stroke: 2.8px #7b0fd6;
+  }
+}
+
+/* Floating 3D-tracked clean editorial labels during exploded layers beat (no dots, crisp glow shadow) */
+.callout-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+  text-shadow:
+    0 2px 10px rgba(4, 1, 14, 0.98),
+    0 4px 20px rgba(4, 1, 14, 0.9),
+    0 0 22px rgba(196, 112, 255, 0.72);
+  white-space: nowrap;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Subtle floating bob for 3D notification cards & Pix emblem */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.2s ease-in-out infinite;
+}
+
+.animate-float-slow-alt {
+  animation: floatSlow 4.8s ease-in-out 0.9s infinite;
+}
+
+/* CSS 3D fallback helpers */
+.perspective-stage {
+  perspective: 1500px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@keyframes scrollDot {
+  0% {
+    transform: translateY(0);
+    opacity: 0.95;
+  }
+  70% {
+    transform: translateY(9px);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0.95;
+  }
+}
+
+.animate-scroll-dot {
+  animation: scrollDot 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Parte 4 micro-animations for Passo 01, 02, 03 */
+@keyframes installBar {
+  0% {
+    transform: scaleX(0.12);
+  }
+  65% {
+    transform: scaleX(0.96);
+  }
+  85% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0.12);
+  }
+}
+
+.animate-install-bar {
+  transform-origin: left center;
+  animation: installBar 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes scanBeam {
+  0%,
+  100% {
+    transform: translateY(-48px);
+  }
+  50% {
+    transform: translateY(48px);
+  }
+}
+
+.animate-scan-beam {
+  animation: scanBeam 2.6s ease-in-out infinite;
+}
+
+@keyframes checkRipple {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.animate-check-ripple {
+  animation: checkRipple 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+
+@keyframes orbitSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbitSpinSlow 24s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitSpinSlow 30s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll-dot,
+  .animate-float-slow,
+  .animate-float-slow-alt,
+  .animate-install-bar,
+  .animate-scan-beam,
+  .animate-check-ripple,
+  .animate-orbit-slow,
+  .animate-orbit-reverse {
+    animation: none;
+  }
+}
